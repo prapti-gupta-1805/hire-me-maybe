@@ -21,10 +21,284 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Me */
+        get: operations["get_me_me_get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Me
+         * @description Schedule the account for deletion. It's purged for good after 7 days.
+         */
+        delete: operations["delete_me_me_delete"];
+        options?: never;
+        head?: never;
+        /** Update Me */
+        patch: operations["update_me_me_patch"];
+        trace?: never;
+    };
+    "/me/facts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Facts */
+        get: operations["list_facts_me_facts_get"];
+        put?: never;
+        /** Create Fact */
+        post: operations["create_fact_me_facts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/facts/{fact_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Fact */
+        delete: operations["delete_fact_me_facts__fact_id__delete"];
+        options?: never;
+        head?: never;
+        /** Patch Fact */
+        patch: operations["patch_fact_me_facts__fact_id__patch"];
+        trace?: never;
+    };
+    "/me/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Preferences */
+        get: operations["get_preferences_me_preferences_get"];
+        /** Put Preferences */
+        put: operations["put_preferences_me_preferences_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/preferences/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Preferences
+         * @description How many active jobs would pass these constraints. Nothing is saved.
+         */
+        post: operations["preview_preferences_me_preferences_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Profile */
+        get: operations["get_profile_me_profile_get"];
+        /** Put Profile */
+        put: operations["put_profile_me_profile_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore Me
+         * @description Cancel a pending deletion (only possible before the purge runs).
+         */
+        post: operations["restore_me_me_restore_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * Boost
+         * @description A user-weighted nudge like "prefer AI startups": ±10 points at most (plan 6.1).
+         */
+        Boost: {
+            /** Id */
+            id: string;
+            /**
+             * Keywords
+             * @default []
+             */
+            keywords: string[];
+            /** Label */
+            label: string;
+            /** Points */
+            points: number;
+        };
+        /**
+         * CompPeriod
+         * @enum {string}
+         */
+        CompPeriod: "hour" | "month" | "year" | "total";
+        /**
+         * EmploymentType
+         * @enum {string}
+         */
+        EmploymentType: "internship" | "full_time" | "contract" | "part_time";
+        /** EmploymentTypeIn */
+        EmploymentTypeIn: {
+            /** Id */
+            id: string;
+            on_unknown?: components["schemas"]["OnUnknown"] | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "employment_type_in";
+            /** Values */
+            values: components["schemas"]["EmploymentType"][];
+        };
+        /** ExcludeCompanies */
+        ExcludeCompanies: {
+            /** Company Ids */
+            company_ids: string[];
+            /** Id */
+            id: string;
+            on_unknown?: components["schemas"]["OnUnknown"] | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "exclude_companies";
+        };
+        /** ExcludeIndustry */
+        ExcludeIndustry: {
+            /** Id */
+            id: string;
+            on_unknown?: components["schemas"]["OnUnknown"] | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "exclude_industry";
+            /** Values */
+            values: string[];
+        };
+        /** ExcludeTitleKeywords */
+        ExcludeTitleKeywords: {
+            /** Id */
+            id: string;
+            on_unknown?: components["schemas"]["OnUnknown"] | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "exclude_title_keywords";
+            /** Values */
+            values: string[];
+        };
+        /** FactIn */
+        FactIn: {
+            /** Data */
+            data: {
+                [key: string]: unknown;
+            };
+            kind: components["schemas"]["FactKind"];
+            /** Parent Fact Id */
+            parent_fact_id?: string | null;
+        };
+        /**
+         * FactKind
+         * @enum {string}
+         */
+        FactKind: "experience" | "education" | "project" | "skill" | "certification" | "achievement" | "publication" | "link";
+        /** FactOut */
+        FactOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Data */
+            data: {
+                [key: string]: unknown;
+            };
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            kind: components["schemas"]["FactKind"];
+            /** Parent Fact Id */
+            parent_fact_id: string | null;
+            /** Source */
+            source: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** User Verified */
+            user_verified: boolean;
+        };
+        /**
+         * FactPatch
+         * @description Kind can't change: delete and re-create instead. Any user edit marks it verified.
+         */
+        FactPatch: {
+            /** Data */
+            data?: {
+                [key: string]: unknown;
+            } | null;
+            /** Parent Fact Id */
+            parent_fact_id?: string | null;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
         /** HealthChecks */
         HealthChecks: {
             /**
@@ -46,6 +320,381 @@ export interface components {
              * @enum {string}
              */
             status: "ok" | "error";
+        };
+        /** LocationAllowed */
+        LocationAllowed: {
+            /**
+             * Allow Remote
+             * @default true
+             */
+            allow_remote: boolean;
+            /**
+             * Cities
+             * @default []
+             */
+            cities: string[];
+            /**
+             * Countries
+             * @default []
+             */
+            countries: string[];
+            /** Id */
+            id: string;
+            on_unknown?: components["schemas"]["OnUnknown"] | null;
+            /** Remote Must Include Country */
+            remote_must_include_country?: string | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "location_allowed";
+        };
+        /** MaxVariablePct */
+        MaxVariablePct: {
+            /** Id */
+            id: string;
+            on_unknown?: components["schemas"]["OnUnknown"] | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "max_variable_pct";
+            /** Value */
+            value: number;
+        };
+        /** MaxYearsRequired */
+        MaxYearsRequired: {
+            /** Id */
+            id: string;
+            on_unknown?: components["schemas"]["OnUnknown"] | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "max_years_required";
+            /** Value */
+            value: number;
+        };
+        /** MeOut */
+        MeOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Deletion Scheduled For */
+            deletion_scheduled_for: string | null;
+            /** Display Name */
+            display_name: string | null;
+            /** Email */
+            email: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            onboarding: components["schemas"]["OnboardingStatus"];
+        };
+        /** MeUpdate */
+        MeUpdate: {
+            /** Display Name */
+            display_name?: string | null;
+        };
+        /** MinFixedComp */
+        MinFixedComp: {
+            /** Amount */
+            amount: number;
+            /** Currency */
+            currency: string;
+            /** Id */
+            id: string;
+            on_unknown?: components["schemas"]["OnUnknown"] | null;
+            period: components["schemas"]["CompPeriod"];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "min_fixed_comp";
+        };
+        /**
+         * OnUnknown
+         * @enum {string}
+         */
+        OnUnknown: "pass" | "fail" | "flag";
+        /** OnboardingStatus */
+        OnboardingStatus: {
+            /** Complete */
+            complete: boolean;
+            /** Fact Count */
+            fact_count: number;
+            /** Has Preferences */
+            has_preferences: boolean;
+            /** Has Profile */
+            has_profile: boolean;
+        };
+        /** PreferencesIn */
+        PreferencesIn: {
+            /**
+             * Hard Constraints
+             * @default []
+             */
+            hard_constraints: (components["schemas"]["ExcludeIndustry"] | components["schemas"]["RequirePaid"] | components["schemas"]["MinFixedComp"] | components["schemas"]["MaxVariablePct"] | components["schemas"]["LocationAllowed"] | components["schemas"]["WorkAuthorization"] | components["schemas"]["EmploymentTypeIn"] | components["schemas"]["ExcludeCompanies"] | components["schemas"]["ExcludeTitleKeywords"] | components["schemas"]["MaxYearsRequired"])[];
+            /**
+             * @default {
+             *       "compensation": 0.15,
+             *       "experience": 0.2,
+             *       "growth": 0.1,
+             *       "industry": 0.1,
+             *       "location": 0.1,
+             *       "role": 0.1,
+             *       "skills": 0.25
+             *     }
+             */
+            scoring_weights: components["schemas"]["ScoringWeights"];
+            /**
+             * @default {
+             *       "boosts": [],
+             *       "open_to_relocation": false,
+             *       "preferred_cities": [],
+             *       "preferred_countries": [],
+             *       "preferred_industries": [],
+             *       "preferred_titles": [],
+             *       "remote_preference": "neutral"
+             *     }
+             */
+            soft_preferences: components["schemas"]["SoftPreferences"];
+            /** @default lenient */
+            unknown_policy: components["schemas"]["UnknownPolicy"];
+        };
+        /** PreferencesOut */
+        PreferencesOut: {
+            /**
+             * Hard Constraints
+             * @default []
+             */
+            hard_constraints: (components["schemas"]["ExcludeIndustry"] | components["schemas"]["RequirePaid"] | components["schemas"]["MinFixedComp"] | components["schemas"]["MaxVariablePct"] | components["schemas"]["LocationAllowed"] | components["schemas"]["WorkAuthorization"] | components["schemas"]["EmploymentTypeIn"] | components["schemas"]["ExcludeCompanies"] | components["schemas"]["ExcludeTitleKeywords"] | components["schemas"]["MaxYearsRequired"])[];
+            /**
+             * @default {
+             *       "compensation": 0.15,
+             *       "experience": 0.2,
+             *       "growth": 0.1,
+             *       "industry": 0.1,
+             *       "location": 0.1,
+             *       "role": 0.1,
+             *       "skills": 0.25
+             *     }
+             */
+            scoring_weights: components["schemas"]["ScoringWeights"];
+            /**
+             * @default {
+             *       "boosts": [],
+             *       "open_to_relocation": false,
+             *       "preferred_cities": [],
+             *       "preferred_countries": [],
+             *       "preferred_industries": [],
+             *       "preferred_titles": [],
+             *       "remote_preference": "neutral"
+             *     }
+             */
+            soft_preferences: components["schemas"]["SoftPreferences"];
+            /** @default lenient */
+            unknown_policy: components["schemas"]["UnknownPolicy"];
+            /** Updated At */
+            updated_at: string | null;
+            /** Version */
+            version: number;
+        };
+        /** PreferencesPreview */
+        PreferencesPreview: {
+            /** Active Jobs */
+            active_jobs: number;
+            /** Approximate */
+            approximate: boolean;
+            /** Passing */
+            passing: number;
+        };
+        /** ProfileIn */
+        ProfileIn: {
+            /** Graduation Date */
+            graduation_date?: string | null;
+            /** Headline */
+            headline?: string | null;
+            /** Highest Degree */
+            highest_degree?: string | null;
+            /** Summary */
+            summary?: string | null;
+            /**
+             * Work Authorization
+             * @default []
+             */
+            work_authorization: components["schemas"]["WorkAuthorizationEntry"][];
+            /** Years Experience */
+            years_experience?: number | string | null;
+        };
+        /** ProfileOut */
+        ProfileOut: {
+            /** Graduation Date */
+            graduation_date?: string | null;
+            /** Headline */
+            headline?: string | null;
+            /** Highest Degree */
+            highest_degree?: string | null;
+            /** Summary */
+            summary?: string | null;
+            /** Updated At */
+            updated_at: string | null;
+            /**
+             * Work Authorization
+             * @default []
+             */
+            work_authorization: components["schemas"]["WorkAuthorizationEntry"][];
+            /** Years Experience */
+            years_experience?: string | null;
+        };
+        /** RequirePaid */
+        RequirePaid: {
+            /** Id */
+            id: string;
+            on_unknown?: components["schemas"]["OnUnknown"] | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "require_paid";
+        };
+        /**
+         * ScoringWeights
+         * @description Defaults from plan 6.1. Weights are normalized when scoring, so only ratios matter.
+         */
+        ScoringWeights: {
+            /**
+             * Compensation
+             * @default 0.15
+             */
+            compensation: number;
+            /**
+             * Experience
+             * @default 0.2
+             */
+            experience: number;
+            /**
+             * Growth
+             * @default 0.1
+             */
+            growth: number;
+            /**
+             * Industry
+             * @default 0.1
+             */
+            industry: number;
+            /**
+             * Location
+             * @default 0.1
+             */
+            location: number;
+            /**
+             * Role
+             * @default 0.1
+             */
+            role: number;
+            /**
+             * Skills
+             * @default 0.25
+             */
+            skills: number;
+        };
+        /** SoftPreferences */
+        SoftPreferences: {
+            /**
+             * Boosts
+             * @default []
+             */
+            boosts: components["schemas"]["Boost"][];
+            /**
+             * Open To Relocation
+             * @default false
+             */
+            open_to_relocation: boolean;
+            /**
+             * Preferred Cities
+             * @default []
+             */
+            preferred_cities: string[];
+            /**
+             * Preferred Countries
+             * @default []
+             */
+            preferred_countries: string[];
+            /**
+             * Preferred Industries
+             * @default []
+             */
+            preferred_industries: string[];
+            /**
+             * Preferred Titles
+             * @default []
+             */
+            preferred_titles: string[];
+            /**
+             * Remote Preference
+             * @default neutral
+             * @enum {string}
+             */
+            remote_preference: "prefer" | "neutral" | "avoid";
+            target_comp?: components["schemas"]["TargetComp"] | null;
+        };
+        /** TargetComp */
+        TargetComp: {
+            /** Amount */
+            amount: number;
+            /** Currency */
+            currency: string;
+            period: components["schemas"]["CompPeriod"];
+        };
+        /**
+         * UnknownPolicy
+         * @description What to do when a job doesn't state a fact a hard constraint needs (ADR-05).
+         * @enum {string}
+         */
+        UnknownPolicy: "strict" | "lenient";
+        /** ValidationError */
+        ValidationError: {
+            /** Context */
+            ctx?: Record<string, never>;
+            /** Input */
+            input?: unknown;
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+        };
+        /**
+         * WorkAuthStatus
+         * @enum {string}
+         */
+        WorkAuthStatus: "citizen" | "permanent_resident" | "authorized" | "needs_sponsorship";
+        /** WorkAuthorization */
+        WorkAuthorization: {
+            /** Id */
+            id: string;
+            /** Needs Sponsorship In */
+            needs_sponsorship_in: string[];
+            on_unknown?: components["schemas"]["OnUnknown"] | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "work_authorization";
+        };
+        /** WorkAuthorizationEntry */
+        WorkAuthorizationEntry: {
+            /** Country */
+            country: string;
+            /** Note */
+            note?: string | null;
+            status: components["schemas"]["WorkAuthStatus"];
         };
     };
     responses: never;
@@ -81,6 +730,366 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    get_me_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeOut"];
+                };
+            };
+        };
+    };
+    delete_me_me_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeOut"];
+                };
+            };
+        };
+    };
+    update_me_me_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MeUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_facts_me_facts_get: {
+        parameters: {
+            query?: {
+                kind?: components["schemas"]["FactKind"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FactOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_fact_me_facts_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FactIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FactOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_fact_me_facts__fact_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fact_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_fact_me_facts__fact_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fact_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FactPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FactOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_preferences_me_preferences_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreferencesOut"];
+                };
+            };
+        };
+    };
+    put_preferences_me_preferences_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreferencesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreferencesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_preferences_me_preferences_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreferencesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreferencesPreview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_profile_me_profile_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileOut"];
+                };
+            };
+        };
+    };
+    put_profile_me_profile_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfileIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_me_me_restore_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeOut"];
                 };
             };
         };

@@ -1,6 +1,380 @@
 {
   "components": {
     "schemas": {
+      "Boost": {
+        "additionalProperties": false,
+        "description": "A user-weighted nudge like \"prefer AI startups\": \u00b110 points at most (plan 6.1).",
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "keywords": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Keywords",
+            "type": "array"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "points": {
+            "maximum": 10.0,
+            "minimum": -10.0,
+            "title": "Points",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "points"
+        ],
+        "title": "Boost",
+        "type": "object"
+      },
+      "CompPeriod": {
+        "enum": [
+          "hour",
+          "month",
+          "year",
+          "total"
+        ],
+        "title": "CompPeriod",
+        "type": "string"
+      },
+      "EmploymentType": {
+        "enum": [
+          "internship",
+          "full_time",
+          "contract",
+          "part_time"
+        ],
+        "title": "EmploymentType",
+        "type": "string"
+      },
+      "EmploymentTypeIn": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "on_unknown": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OnUnknown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "const": "employment_type_in",
+            "default": "employment_type_in",
+            "title": "Type",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "$ref": "#/components/schemas/EmploymentType"
+            },
+            "minItems": 1,
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "values"
+        ],
+        "title": "EmploymentTypeIn",
+        "type": "object"
+      },
+      "ExcludeCompanies": {
+        "additionalProperties": false,
+        "properties": {
+          "company_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Company Ids",
+            "type": "array"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "on_unknown": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OnUnknown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "const": "exclude_companies",
+            "default": "exclude_companies",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "company_ids"
+        ],
+        "title": "ExcludeCompanies",
+        "type": "object"
+      },
+      "ExcludeIndustry": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "on_unknown": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OnUnknown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "const": "exclude_industry",
+            "default": "exclude_industry",
+            "title": "Type",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "values"
+        ],
+        "title": "ExcludeIndustry",
+        "type": "object"
+      },
+      "ExcludeTitleKeywords": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "on_unknown": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OnUnknown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "const": "exclude_title_keywords",
+            "default": "exclude_title_keywords",
+            "title": "Type",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "values"
+        ],
+        "title": "ExcludeTitleKeywords",
+        "type": "object"
+      },
+      "FactIn": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/FactKind"
+          },
+          "parent_fact_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Fact Id"
+          }
+        },
+        "required": [
+          "kind",
+          "data"
+        ],
+        "title": "FactIn",
+        "type": "object"
+      },
+      "FactKind": {
+        "enum": [
+          "experience",
+          "education",
+          "project",
+          "skill",
+          "certification",
+          "achievement",
+          "publication",
+          "link"
+        ],
+        "title": "FactKind",
+        "type": "string"
+      },
+      "FactOut": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/FactKind"
+          },
+          "parent_fact_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Fact Id"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "user_verified": {
+            "title": "User Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "parent_fact_id",
+          "data",
+          "source",
+          "user_verified",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "FactOut",
+        "type": "object"
+      },
+      "FactPatch": {
+        "additionalProperties": false,
+        "description": "Kind can't change: delete and re-create instead. Any user edit marks it verified.",
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "parent_fact_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Fact Id"
+          }
+        },
+        "title": "FactPatch",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
       "HealthChecks": {
         "properties": {
           "database": {
@@ -47,6 +421,1012 @@
         ],
         "title": "HealthResponse",
         "type": "object"
+      },
+      "LocationAllowed": {
+        "additionalProperties": false,
+        "properties": {
+          "allow_remote": {
+            "default": true,
+            "title": "Allow Remote",
+            "type": "boolean"
+          },
+          "cities": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Cities",
+            "type": "array"
+          },
+          "countries": {
+            "default": [],
+            "items": {
+              "pattern": "^[A-Z]{2}$",
+              "type": "string"
+            },
+            "title": "Countries",
+            "type": "array"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "on_unknown": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OnUnknown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remote_must_include_country": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remote Must Include Country"
+          },
+          "type": {
+            "const": "location_allowed",
+            "default": "location_allowed",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "LocationAllowed",
+        "type": "object"
+      },
+      "MaxVariablePct": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "on_unknown": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OnUnknown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "const": "max_variable_pct",
+            "default": "max_variable_pct",
+            "title": "Type",
+            "type": "string"
+          },
+          "value": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "value"
+        ],
+        "title": "MaxVariablePct",
+        "type": "object"
+      },
+      "MaxYearsRequired": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "on_unknown": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OnUnknown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "const": "max_years_required",
+            "default": "max_years_required",
+            "title": "Type",
+            "type": "string"
+          },
+          "value": {
+            "minimum": 0.0,
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "value"
+        ],
+        "title": "MaxYearsRequired",
+        "type": "object"
+      },
+      "MeOut": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "deletion_scheduled_for": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deletion Scheduled For"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "onboarding": {
+            "$ref": "#/components/schemas/OnboardingStatus"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "display_name",
+          "created_at",
+          "deletion_scheduled_for",
+          "onboarding"
+        ],
+        "title": "MeOut",
+        "type": "object"
+      },
+      "MeUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "display_name": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          }
+        },
+        "title": "MeUpdate",
+        "type": "object"
+      },
+      "MinFixedComp": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "exclusiveMinimum": 0.0,
+            "title": "Amount",
+            "type": "number"
+          },
+          "currency": {
+            "pattern": "^[A-Z]{3}$",
+            "title": "Currency",
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "on_unknown": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OnUnknown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "period": {
+            "$ref": "#/components/schemas/CompPeriod"
+          },
+          "type": {
+            "const": "min_fixed_comp",
+            "default": "min_fixed_comp",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "amount",
+          "currency",
+          "period"
+        ],
+        "title": "MinFixedComp",
+        "type": "object"
+      },
+      "OnUnknown": {
+        "enum": [
+          "pass",
+          "fail",
+          "flag"
+        ],
+        "title": "OnUnknown",
+        "type": "string"
+      },
+      "OnboardingStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "complete": {
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "fact_count": {
+            "title": "Fact Count",
+            "type": "integer"
+          },
+          "has_preferences": {
+            "title": "Has Preferences",
+            "type": "boolean"
+          },
+          "has_profile": {
+            "title": "Has Profile",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "has_profile",
+          "fact_count",
+          "has_preferences",
+          "complete"
+        ],
+        "title": "OnboardingStatus",
+        "type": "object"
+      },
+      "PreferencesIn": {
+        "additionalProperties": false,
+        "properties": {
+          "hard_constraints": {
+            "default": [],
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "employment_type_in": "#/components/schemas/EmploymentTypeIn",
+                  "exclude_companies": "#/components/schemas/ExcludeCompanies",
+                  "exclude_industry": "#/components/schemas/ExcludeIndustry",
+                  "exclude_title_keywords": "#/components/schemas/ExcludeTitleKeywords",
+                  "location_allowed": "#/components/schemas/LocationAllowed",
+                  "max_variable_pct": "#/components/schemas/MaxVariablePct",
+                  "max_years_required": "#/components/schemas/MaxYearsRequired",
+                  "min_fixed_comp": "#/components/schemas/MinFixedComp",
+                  "require_paid": "#/components/schemas/RequirePaid",
+                  "work_authorization": "#/components/schemas/WorkAuthorization"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ExcludeIndustry"
+                },
+                {
+                  "$ref": "#/components/schemas/RequirePaid"
+                },
+                {
+                  "$ref": "#/components/schemas/MinFixedComp"
+                },
+                {
+                  "$ref": "#/components/schemas/MaxVariablePct"
+                },
+                {
+                  "$ref": "#/components/schemas/LocationAllowed"
+                },
+                {
+                  "$ref": "#/components/schemas/WorkAuthorization"
+                },
+                {
+                  "$ref": "#/components/schemas/EmploymentTypeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ExcludeCompanies"
+                },
+                {
+                  "$ref": "#/components/schemas/ExcludeTitleKeywords"
+                },
+                {
+                  "$ref": "#/components/schemas/MaxYearsRequired"
+                }
+              ]
+            },
+            "title": "Hard Constraints",
+            "type": "array"
+          },
+          "scoring_weights": {
+            "$ref": "#/components/schemas/ScoringWeights",
+            "default": {
+              "compensation": 0.15,
+              "experience": 0.2,
+              "growth": 0.1,
+              "industry": 0.1,
+              "location": 0.1,
+              "role": 0.1,
+              "skills": 0.25
+            }
+          },
+          "soft_preferences": {
+            "$ref": "#/components/schemas/SoftPreferences",
+            "default": {
+              "boosts": [],
+              "open_to_relocation": false,
+              "preferred_cities": [],
+              "preferred_countries": [],
+              "preferred_industries": [],
+              "preferred_titles": [],
+              "remote_preference": "neutral"
+            }
+          },
+          "unknown_policy": {
+            "$ref": "#/components/schemas/UnknownPolicy",
+            "default": "lenient"
+          }
+        },
+        "title": "PreferencesIn",
+        "type": "object"
+      },
+      "PreferencesOut": {
+        "additionalProperties": false,
+        "properties": {
+          "hard_constraints": {
+            "default": [],
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "employment_type_in": "#/components/schemas/EmploymentTypeIn",
+                  "exclude_companies": "#/components/schemas/ExcludeCompanies",
+                  "exclude_industry": "#/components/schemas/ExcludeIndustry",
+                  "exclude_title_keywords": "#/components/schemas/ExcludeTitleKeywords",
+                  "location_allowed": "#/components/schemas/LocationAllowed",
+                  "max_variable_pct": "#/components/schemas/MaxVariablePct",
+                  "max_years_required": "#/components/schemas/MaxYearsRequired",
+                  "min_fixed_comp": "#/components/schemas/MinFixedComp",
+                  "require_paid": "#/components/schemas/RequirePaid",
+                  "work_authorization": "#/components/schemas/WorkAuthorization"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ExcludeIndustry"
+                },
+                {
+                  "$ref": "#/components/schemas/RequirePaid"
+                },
+                {
+                  "$ref": "#/components/schemas/MinFixedComp"
+                },
+                {
+                  "$ref": "#/components/schemas/MaxVariablePct"
+                },
+                {
+                  "$ref": "#/components/schemas/LocationAllowed"
+                },
+                {
+                  "$ref": "#/components/schemas/WorkAuthorization"
+                },
+                {
+                  "$ref": "#/components/schemas/EmploymentTypeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ExcludeCompanies"
+                },
+                {
+                  "$ref": "#/components/schemas/ExcludeTitleKeywords"
+                },
+                {
+                  "$ref": "#/components/schemas/MaxYearsRequired"
+                }
+              ]
+            },
+            "title": "Hard Constraints",
+            "type": "array"
+          },
+          "scoring_weights": {
+            "$ref": "#/components/schemas/ScoringWeights",
+            "default": {
+              "compensation": 0.15,
+              "experience": 0.2,
+              "growth": 0.1,
+              "industry": 0.1,
+              "location": 0.1,
+              "role": 0.1,
+              "skills": 0.25
+            }
+          },
+          "soft_preferences": {
+            "$ref": "#/components/schemas/SoftPreferences",
+            "default": {
+              "boosts": [],
+              "open_to_relocation": false,
+              "preferred_cities": [],
+              "preferred_countries": [],
+              "preferred_industries": [],
+              "preferred_titles": [],
+              "remote_preference": "neutral"
+            }
+          },
+          "unknown_policy": {
+            "$ref": "#/components/schemas/UnknownPolicy",
+            "default": "lenient"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "updated_at"
+        ],
+        "title": "PreferencesOut",
+        "type": "object"
+      },
+      "PreferencesPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "active_jobs": {
+            "title": "Active Jobs",
+            "type": "integer"
+          },
+          "approximate": {
+            "title": "Approximate",
+            "type": "boolean"
+          },
+          "passing": {
+            "title": "Passing",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "active_jobs",
+          "passing",
+          "approximate"
+        ],
+        "title": "PreferencesPreview",
+        "type": "object"
+      },
+      "ProfileIn": {
+        "additionalProperties": false,
+        "properties": {
+          "graduation_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Graduation Date"
+          },
+          "headline": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headline"
+          },
+          "highest_degree": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Highest Degree"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "maxLength": 5000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "work_authorization": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/WorkAuthorizationEntry"
+            },
+            "title": "Work Authorization",
+            "type": "array"
+          },
+          "years_experience": {
+            "anyOf": [
+              {
+                "maximum": 99.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Years Experience"
+          }
+        },
+        "title": "ProfileIn",
+        "type": "object"
+      },
+      "ProfileOut": {
+        "additionalProperties": false,
+        "properties": {
+          "graduation_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Graduation Date"
+          },
+          "headline": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headline"
+          },
+          "highest_degree": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Highest Degree"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "maxLength": 5000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "work_authorization": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/WorkAuthorizationEntry"
+            },
+            "title": "Work Authorization",
+            "type": "array"
+          },
+          "years_experience": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Years Experience"
+          }
+        },
+        "required": [
+          "updated_at"
+        ],
+        "title": "ProfileOut",
+        "type": "object"
+      },
+      "RequirePaid": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "on_unknown": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OnUnknown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "const": "require_paid",
+            "default": "require_paid",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "RequirePaid",
+        "type": "object"
+      },
+      "ScoringWeights": {
+        "additionalProperties": false,
+        "description": "Defaults from plan 6.1. Weights are normalized when scoring, so only ratios matter.",
+        "properties": {
+          "compensation": {
+            "default": 0.15,
+            "minimum": 0.0,
+            "title": "Compensation",
+            "type": "number"
+          },
+          "experience": {
+            "default": 0.2,
+            "minimum": 0.0,
+            "title": "Experience",
+            "type": "number"
+          },
+          "growth": {
+            "default": 0.1,
+            "minimum": 0.0,
+            "title": "Growth",
+            "type": "number"
+          },
+          "industry": {
+            "default": 0.1,
+            "minimum": 0.0,
+            "title": "Industry",
+            "type": "number"
+          },
+          "location": {
+            "default": 0.1,
+            "minimum": 0.0,
+            "title": "Location",
+            "type": "number"
+          },
+          "role": {
+            "default": 0.1,
+            "minimum": 0.0,
+            "title": "Role",
+            "type": "number"
+          },
+          "skills": {
+            "default": 0.25,
+            "minimum": 0.0,
+            "title": "Skills",
+            "type": "number"
+          }
+        },
+        "title": "ScoringWeights",
+        "type": "object"
+      },
+      "SoftPreferences": {
+        "additionalProperties": false,
+        "properties": {
+          "boosts": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Boost"
+            },
+            "title": "Boosts",
+            "type": "array"
+          },
+          "open_to_relocation": {
+            "default": false,
+            "title": "Open To Relocation",
+            "type": "boolean"
+          },
+          "preferred_cities": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Preferred Cities",
+            "type": "array"
+          },
+          "preferred_countries": {
+            "default": [],
+            "items": {
+              "pattern": "^[A-Z]{2}$",
+              "type": "string"
+            },
+            "title": "Preferred Countries",
+            "type": "array"
+          },
+          "preferred_industries": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Preferred Industries",
+            "type": "array"
+          },
+          "preferred_titles": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Preferred Titles",
+            "type": "array"
+          },
+          "remote_preference": {
+            "default": "neutral",
+            "enum": [
+              "prefer",
+              "neutral",
+              "avoid"
+            ],
+            "title": "Remote Preference",
+            "type": "string"
+          },
+          "target_comp": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TargetComp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "SoftPreferences",
+        "type": "object"
+      },
+      "TargetComp": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "exclusiveMinimum": 0.0,
+            "title": "Amount",
+            "type": "number"
+          },
+          "currency": {
+            "pattern": "^[A-Z]{3}$",
+            "title": "Currency",
+            "type": "string"
+          },
+          "period": {
+            "$ref": "#/components/schemas/CompPeriod"
+          }
+        },
+        "required": [
+          "amount",
+          "currency",
+          "period"
+        ],
+        "title": "TargetComp",
+        "type": "object"
+      },
+      "UnknownPolicy": {
+        "description": "What to do when a job doesn't state a fact a hard constraint needs (ADR-05).",
+        "enum": [
+          "strict",
+          "lenient"
+        ],
+        "title": "UnknownPolicy",
+        "type": "string"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WorkAuthStatus": {
+        "enum": [
+          "citizen",
+          "permanent_resident",
+          "authorized",
+          "needs_sponsorship"
+        ],
+        "title": "WorkAuthStatus",
+        "type": "string"
+      },
+      "WorkAuthorization": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "needs_sponsorship_in": {
+            "items": {
+              "pattern": "^[A-Z]{2}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Needs Sponsorship In",
+            "type": "array"
+          },
+          "on_unknown": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OnUnknown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "const": "work_authorization",
+            "default": "work_authorization",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "needs_sponsorship_in"
+        ],
+        "title": "WorkAuthorization",
+        "type": "object"
+      },
+      "WorkAuthorizationEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "country": {
+            "pattern": "^[A-Z]{2}$",
+            "title": "Country",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "status": {
+            "$ref": "#/components/schemas/WorkAuthStatus"
+          }
+        },
+        "required": [
+          "country",
+          "status"
+        ],
+        "title": "WorkAuthorizationEntry",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "description": "Supabase access token",
+        "scheme": "bearer",
+        "type": "http"
       }
     }
   },
@@ -84,6 +1464,514 @@
         "summary": "Healthz",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/me": {
+      "delete": {
+        "description": "Schedule the account for deletion. It's purged for good after 7 days.",
+        "operationId": "delete_me_me_delete",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Me",
+        "tags": [
+          "me"
+        ]
+      },
+      "get": {
+        "operationId": "get_me_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Me",
+        "tags": [
+          "me"
+        ]
+      },
+      "patch": {
+        "operationId": "update_me_me_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Me",
+        "tags": [
+          "me"
+        ]
+      }
+    },
+    "/me/facts": {
+      "get": {
+        "operationId": "list_facts_me_facts_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/FactKind"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FactOut"
+                  },
+                  "title": "Response List Facts Me Facts Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Facts",
+        "tags": [
+          "me"
+        ]
+      },
+      "post": {
+        "operationId": "create_fact_me_facts_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FactIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FactOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Fact",
+        "tags": [
+          "me"
+        ]
+      }
+    },
+    "/me/facts/{fact_id}": {
+      "delete": {
+        "operationId": "delete_fact_me_facts__fact_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "fact_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Fact Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Fact",
+        "tags": [
+          "me"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_fact_me_facts__fact_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "fact_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Fact Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FactPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FactOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Patch Fact",
+        "tags": [
+          "me"
+        ]
+      }
+    },
+    "/me/preferences": {
+      "get": {
+        "operationId": "get_preferences_me_preferences_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreferencesOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Preferences",
+        "tags": [
+          "me"
+        ]
+      },
+      "put": {
+        "operationId": "put_preferences_me_preferences_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreferencesIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreferencesOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Put Preferences",
+        "tags": [
+          "me"
+        ]
+      }
+    },
+    "/me/preferences/preview": {
+      "post": {
+        "description": "How many active jobs would pass these constraints. Nothing is saved.",
+        "operationId": "preview_preferences_me_preferences_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreferencesIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreferencesPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Preview Preferences",
+        "tags": [
+          "me"
+        ]
+      }
+    },
+    "/me/profile": {
+      "get": {
+        "operationId": "get_profile_me_profile_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Profile",
+        "tags": [
+          "me"
+        ]
+      },
+      "put": {
+        "operationId": "put_profile_me_profile_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Put Profile",
+        "tags": [
+          "me"
+        ]
+      }
+    },
+    "/me/restore": {
+      "post": {
+        "description": "Cancel a pending deletion (only possible before the purge runs).",
+        "operationId": "restore_me_me_restore_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Restore Me",
+        "tags": [
+          "me"
         ]
       }
     }
