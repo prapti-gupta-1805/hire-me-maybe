@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+uv.lock
+*.md
+.next
+node_modules
+.venv
+apps/web/lib/api/schema.d.ts
+apps/web/lib/api/openapi.json

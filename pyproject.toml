@@ -1,0 +1,57 @@
+[project]
+name = "hire-me-maybe"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["api", "worker", "core", "connectors", "llm", "agents"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["apps/api", "apps/worker", "packages/*"]
+
+[tool.uv.sources]
+api = { workspace = true }
+worker = { workspace = true }
+core = { workspace = true }
+connectors = { workspace = true }
+llm = { workspace = true }
+agents = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "ruff>=0.8",
+  "pyright>=1.1.390",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.25",
+  "httpx>=0.28",
+  "pre-commit>=4.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["*.md", "apps/web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "RUF"]
+# pydantic models copy mutable defaults per instance, so RUF012 is noise for settings/schemas.
+ignore = ["RUF012"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "worker", "core", "connectors", "llm", "agents"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+include = ["apps/api", "apps/worker", "packages"]
+exclude = ["**/node_modules", "apps/web", "**/.venv"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"  # apps/api/tests and apps/worker/tests share a name
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["apps/api/tests", "apps/worker/tests"]

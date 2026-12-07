@@ -1,0 +1,59 @@
+# Dev overrides: dev image targets, bind-mounted source, auto-reload.
+# File watching uses polling because the repo lives on the Windows filesystem,
+# where file-change events don't reliably reach Linux containers.
+
+x-python-dev: &python-dev
+  build:
+    target: dev
+  image: hire-me-maybe/python:dev
+  volumes:
+    - ../../apps/api:/app/apps/api
+    - ../../apps/worker:/app/apps/worker
+    - ../../packages:/app/packages
+  environment:
+    DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-hmm}:${POSTGRES_PASSWORD:-hmm}@postgres:5432/${POSTGRES_DB:-hmm}
+    REDIS_URL: redis://redis:6379/0
+    LOG_JSON: "false"
+    WATCHFILES_FORCE_POLLING: "true"
+
+services:
+  migrate:
+    <<: *python-dev
+
+  api:
+    <<: *python-dev
+    command:
+      - uvicorn
+      - app.main:app
+      - --host=0.0.0.0
+      - --port=8000
+      - --reload
+      - --reload-dir=/app/apps/api
+      - --reload-dir=/app/packages
+
+  worker:
+    <<: *python-dev
+    # Restart celery whenever worker or package code changes.
+    command:
+      - watchfiles
+      - --filter=python
+      - celery -A worker.celery_app worker -Q default,ingest,llm -c 4 --loglevel INFO
+      - /app/apps/worker
+      - /app/packages
+
+  beat:
+    <<: *python-dev
+
+  web:
+    build:
+      target: dev
+    image: hire-me-maybe/web:dev
+    # Webpack dev server, because Turbopack ignores WATCHPACK_POLLING.
+    command: ["pnpm", "dev:poll", "--hostname", "0.0.0.0"]
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - ../../apps/web:/app/apps/web
+      - /app/apps/web/node_modules
+      - /app/apps/web/.next

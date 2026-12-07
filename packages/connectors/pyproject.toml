@@ -1,0 +1,17 @@
+[project]
+name = "connectors"
+version = "0.1.0"
+description = "Job source connectors (one module per ATS)"
+requires-python = ">=3.12,<3.13"
+dependencies = ["core", "httpx>=0.28", "tenacity>=9.0"]
+
+[tool.uv.sources]
+core = { workspace = true }
+llm = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["connectors"]

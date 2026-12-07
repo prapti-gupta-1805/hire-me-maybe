@@ -1,0 +1,27 @@
+# pyright runs in CI only (too slow for every commit).
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.1
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: pnpm exec prettier --write --ignore-unknown
+        language: system
+        files: ^(apps/web/|package\.json$)
+        types_or: [ts, tsx, javascript, json, css]
+      - id: eslint
+        name: eslint (web)
+        entry: bash -c 'pnpm --filter web exec eslint --fix "${@#apps/web/}"' --
+        language: system
+        files: ^apps/web/.*\.(ts|tsx|js|mjs)$
