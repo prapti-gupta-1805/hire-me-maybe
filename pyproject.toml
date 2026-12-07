@@ -38,6 +38,12 @@ select = ["E", "F", "I", "B", "UP", "ASYNC", "RUF"]
 # pydantic models copy mutable defaults per instance, so RUF012 is noise for settings/schemas.
 ignore = ["RUF012"]
 
+[tool.ruff.lint.per-file-ignores]
+# Migrations are generated snapshots; long CHECK constraint strings are expected.
+"packages/core/migrations/versions/*" = ["E501"]
+# Seed data is mostly prose; wrapping every sentence hurts readability.
+"packages/core/core/dev/*" = ["E501"]
+
 [tool.ruff.lint.isort]
 known-first-party = ["app", "worker", "core", "connectors", "llm", "agents"]
 
@@ -54,4 +60,4 @@ addopts = "--import-mode=importlib"  # apps/api/tests and apps/worker/tests shar
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
-testpaths = ["apps/api/tests", "apps/worker/tests"]
+testpaths = ["apps/api/tests", "apps/worker/tests", "packages/core/tests"]

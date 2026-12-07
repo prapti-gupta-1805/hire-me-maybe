@@ -41,7 +41,17 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pyright
-      - run: uv run alembic -c packages/core/alembic.ini upgrade head
+      - name: Migrations run up, down and up again
+        run: |
+          uv run alembic -c packages/core/alembic.ini upgrade head
+          uv run alembic -c packages/core/alembic.ini downgrade base
+          uv run alembic -c packages/core/alembic.ini upgrade head
+      - name: Models and migrations agree (no un-migrated model changes)
+        run: uv run alembic -c packages/core/alembic.ini check
+      - name: Seed script populates the database (run twice to prove it's re-runnable)
+        run: |
+          uv run python -m core.dev.seed
+          uv run python -m core.dev.seed
       - run: uv run pytest
 
   web:

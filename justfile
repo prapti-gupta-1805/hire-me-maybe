@@ -78,9 +78,9 @@ gen-client:
     cd apps/api && uv run python -m app.export_openapi ../web/lib/api/openapi.json
     pnpm --filter web gen-client
 
-# Seed dev data (Phase 1+)
-seed:
-    @echo "nothing to seed yet (Phase 1 adds seed data)"
+# Fill the dev database with a demo user, profile, companies and preferences (re-runnable)
+seed: env
+    {{compose}} run --rm migrate python -m core.dev.seed
 
 # Run LLM evals (Phase 6+)
 eval:
