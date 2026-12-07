@@ -5,9 +5,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from redis.asyncio import Redis
 
+from app.auth.jwks import supabase_verifier
 from app.config import get_settings
 from app.middleware import RequestIdMiddleware
-from app.routers import health
+from app.routers import health, me
 from core.db.session import get_engine
 from core.logging import configure_logging
 
@@ -35,7 +36,14 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
         expose_headers=["X-Request-ID"],
     )
+    # Built once, so its key cache is shared by every request. None = sign-in not set up.
+    app.state.auth_verifier = (
+        supabase_verifier(settings.supabase_url, settings.auth_audience)
+        if settings.supabase_url
+        else None
+    )
     app.include_router(health.router)
+    app.include_router(me.router)
     return app
 
 
